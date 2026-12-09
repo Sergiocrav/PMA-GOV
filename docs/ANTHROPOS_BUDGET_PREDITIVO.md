@@ -14,7 +14,7 @@ Premissas de simulação: chamadas de IA por fase e médias de tokens de entrada
 | F3 | 45 | 14.000 | 4.500 | 630.000 | 202.500 | 832.500 |
 | F4 | 70 | 22.000 | 6.500 | 1.540.000 | 455.000 | 1.995.000 |
 | F5 | 48 | 16.000 | 5.000 | 768.000 | 240.000 | 1.008.000 |
-| **Total** | **250** | — | — | **4.312.000** | **1.311.000** | **5.624.000** |
+| **Total** | **250** | — | — | **4.312.000** | **1.312.000** | **5.624.000** |
 
 ## Cenários de demanda
 Para modelar variação de volume, contexto e retrabalho, aplicar fatores ilustrativos de 0,7 / 1,0 / 1,5 sobre os tokens base:

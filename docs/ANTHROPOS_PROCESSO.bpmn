@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_ANTHROPOS" targetNamespace="https://github.com/Sergiocrav/PMA-GOV">
+<bpmn:process id="Process_ANTHROPOS" name="ANTHROPOS - Governança e orçamento" isExecutable="false">
+<bpmn:startEvent id="start" name="Demanda recebida"><bpmn:outgoing>flow_0</bpmn:outgoing></bpmn:startEvent>
+<bpmn:task id="intake" name="Classificar demanda e escopo"><bpmn:incoming>flow_0</bpmn:incoming><bpmn:outgoing>flow_1</bpmn:outgoing></bpmn:task>
+<bpmn:task id="process" name="Desenhar processo e SLAs"><bpmn:incoming>flow_1</bpmn:incoming><bpmn:outgoing>flow_2</bpmn:outgoing><bpmn:incoming>flow_4</bpmn:incoming></bpmn:task>
+<bpmn:exclusiveGateway id="gproc" name="Processo aprovado?"><bpmn:incoming>flow_2</bpmn:incoming><bpmn:outgoing>flow_3</bpmn:outgoing><bpmn:outgoing>flow_4</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:task id="budget" name="Estimar tokens e orçamento"><bpmn:incoming>flow_3</bpmn:incoming><bpmn:outgoing>flow_5</bpmn:outgoing><bpmn:incoming>flow_7</bpmn:incoming></bpmn:task>
+<bpmn:exclusiveGateway id="gbud" name="Budget aprovado?"><bpmn:incoming>flow_5</bpmn:incoming><bpmn:outgoing>flow_6</bpmn:outgoing><bpmn:outgoing>flow_7</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:task id="queue" name="Registrar baseline e fila"><bpmn:incoming>flow_6</bpmn:incoming><bpmn:outgoing>flow_8</bpmn:outgoing><bpmn:incoming>flow_17</bpmn:incoming></bpmn:task>
+<bpmn:exclusiveGateway id="gready" name="Elegível e com capacidade?"><bpmn:incoming>flow_8</bpmn:incoming><bpmn:outgoing>flow_9</bpmn:outgoing><bpmn:outgoing>flow_10</bpmn:outgoing><bpmn:incoming>flow_11</bpmn:incoming><bpmn:incoming>flow_23</bpmn:incoming></bpmn:exclusiveGateway>
+<bpmn:task id="wait" name="Aguardar evento ou reconciliação"><bpmn:incoming>flow_10</bpmn:incoming><bpmn:outgoing>flow_11</bpmn:outgoing><bpmn:incoming>flow_19</bpmn:incoming></bpmn:task>
+<bpmn:task id="execute" name="Executar tarefa autorizada"><bpmn:incoming>flow_9</bpmn:incoming><bpmn:outgoing>flow_12</bpmn:outgoing></bpmn:task>
+<bpmn:task id="measure" name="Registrar consumo e evidências"><bpmn:incoming>flow_12</bpmn:incoming><bpmn:outgoing>flow_13</bpmn:outgoing></bpmn:task>
+<bpmn:exclusiveGateway id="gchange" name="Mudança ou excesso previsto?"><bpmn:incoming>flow_13</bpmn:incoming><bpmn:outgoing>flow_14</bpmn:outgoing><bpmn:outgoing>flow_15</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:task id="reforecast" name="Reforecast e impacto em fila/SLA"><bpmn:incoming>flow_14</bpmn:incoming><bpmn:outgoing>flow_16</bpmn:outgoing></bpmn:task>
+<bpmn:exclusiveGateway id="gapprove" name="Mudança aprovada?"><bpmn:incoming>flow_16</bpmn:incoming><bpmn:outgoing>flow_17</bpmn:outgoing><bpmn:outgoing>flow_18</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:task id="hold" name="Bloquear novos gastos"><bpmn:incoming>flow_18</bpmn:incoming><bpmn:outgoing>flow_19</bpmn:outgoing></bpmn:task>
+<bpmn:task id="review" name="CI e revisão independente"><bpmn:incoming>flow_15</bpmn:incoming><bpmn:outgoing>flow_20</bpmn:outgoing></bpmn:task>
+<bpmn:exclusiveGateway id="gvalid" name="Entrega validada?"><bpmn:incoming>flow_20</bpmn:incoming><bpmn:outgoing>flow_21</bpmn:outgoing><bpmn:outgoing>flow_22</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:task id="rework" name="Retrabalho controlado"><bpmn:incoming>flow_22</bpmn:incoming><bpmn:outgoing>flow_23</bpmn:outgoing></bpmn:task>
+<bpmn:exclusiveGateway id="gprod" name="Exige autorização de publicação?"><bpmn:incoming>flow_21</bpmn:incoming><bpmn:outgoing>flow_24</bpmn:outgoing><bpmn:outgoing>flow_25</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:task id="approval" name="Obter autorização específica"><bpmn:incoming>flow_24</bpmn:incoming><bpmn:outgoing>flow_26</bpmn:outgoing></bpmn:task>
+<bpmn:task id="publish" name="Publicar ou concluir entrega"><bpmn:incoming>flow_25</bpmn:incoming><bpmn:incoming>flow_26</bpmn:incoming><bpmn:outgoing>flow_27</bpmn:outgoing></bpmn:task>
+<bpmn:task id="close" name="Conciliar realizado e aprender"><bpmn:incoming>flow_27</bpmn:incoming><bpmn:outgoing>flow_28</bpmn:outgoing></bpmn:task>
+<bpmn:endEvent id="end" name="Ciclo encerrado"><bpmn:incoming>flow_28</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="flow_0" sourceRef="start" targetRef="intake"/>
+<bpmn:sequenceFlow id="flow_1" sourceRef="intake" targetRef="process"/>
+<bpmn:sequenceFlow id="flow_2" sourceRef="process" targetRef="gproc"/>
+<bpmn:sequenceFlow id="flow_3" sourceRef="gproc" targetRef="budget" name="Sim"/>
+<bpmn:sequenceFlow id="flow_4" sourceRef="gproc" targetRef="process" name="Não"/>
+<bpmn:sequenceFlow id="flow_5" sourceRef="budget" targetRef="gbud"/>
+<bpmn:sequenceFlow id="flow_6" sourceRef="gbud" targetRef="queue" name="Sim"/>
+<bpmn:sequenceFlow id="flow_7" sourceRef="gbud" targetRef="budget" name="Não"/>
+<bpmn:sequenceFlow id="flow_8" sourceRef="queue" targetRef="gready"/>
+<bpmn:sequenceFlow id="flow_9" sourceRef="gready" targetRef="execute" name="Sim"/>
+<bpmn:sequenceFlow id="flow_10" sourceRef="gready" targetRef="wait" name="Não"/>
+<bpmn:sequenceFlow id="flow_11" sourceRef="wait" targetRef="gready"/>
+<bpmn:sequenceFlow id="flow_12" sourceRef="execute" targetRef="measure"/>
+<bpmn:sequenceFlow id="flow_13" sourceRef="measure" targetRef="gchange"/>
+<bpmn:sequenceFlow id="flow_14" sourceRef="gchange" targetRef="reforecast" name="Sim"/>
+<bpmn:sequenceFlow id="flow_15" sourceRef="gchange" targetRef="review" name="Não"/>
+<bpmn:sequenceFlow id="flow_16" sourceRef="reforecast" targetRef="gapprove"/>
+<bpmn:sequenceFlow id="flow_17" sourceRef="gapprove" targetRef="queue" name="Sim"/>
+<bpmn:sequenceFlow id="flow_18" sourceRef="gapprove" targetRef="hold" name="Não"/>
+<bpmn:sequenceFlow id="flow_19" sourceRef="hold" targetRef="wait"/>
+<bpmn:sequenceFlow id="flow_20" sourceRef="review" targetRef="gvalid"/>
+<bpmn:sequenceFlow id="flow_21" sourceRef="gvalid" targetRef="gprod" name="Sim"/>
+<bpmn:sequenceFlow id="flow_22" sourceRef="gvalid" targetRef="rework" name="Não"/>
+<bpmn:sequenceFlow id="flow_23" sourceRef="rework" targetRef="gready"/>
+<bpmn:sequenceFlow id="flow_24" sourceRef="gprod" targetRef="approval" name="Sim"/>
+<bpmn:sequenceFlow id="flow_25" sourceRef="gprod" targetRef="publish" name="Não"/>
+<bpmn:sequenceFlow id="flow_26" sourceRef="approval" targetRef="publish"/>
+<bpmn:sequenceFlow id="flow_27" sourceRef="publish" targetRef="close"/>
+<bpmn:sequenceFlow id="flow_28" sourceRef="close" targetRef="end"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="Diagram_ANTHROPOS"><bpmndi:BPMNPlane id="Plane_ANTHROPOS" bpmnElement="Process_ANTHROPOS">
+<bpmndi:BPMNShape id="shape_start" bpmnElement="start"><dc:Bounds x="80" y="80" width="36" height="36"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_intake" bpmnElement="intake"><dc:Bounds x="280" y="80" width="160" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_process" bpmnElement="process"><dc:Bounds x="480" y="80" width="160" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_gproc" bpmnElement="gproc"><dc:Bounds x="680" y="80" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_budget" bpmnElement="budget"><dc:Bounds x="880" y="80" width="160" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_gbud" bpmnElement="gbud"><dc:Bounds x="1080" y="80" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_queue" bpmnElement="queue"><dc:Bounds x="80" y="240" width="160" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_gready" bpmnElement="gready"><dc:Bounds x="280" y="240" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_wait" bpmnElement="wait"><dc:Bounds x="480" y="240" width="160" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_execute" bpmnElement="execute"><dc:Bounds x="680" y="240" width="160" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_measure" bpmnElement="measure"><dc:Bounds x="880" y="240" width="160" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_gchange" bpmnElement="gchange"><dc:Bounds x="1080" y="240" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_reforecast" bpmnElement="reforecast"><dc:Bounds x="80" y="400" width="160" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_gapprove" bpmnElement="gapprove"><dc:Bounds x="280" y="400" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_hold" bpmnElement="hold"><dc:Bounds x="480" y="400" width="160" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_review" bpmnElement="review"><dc:Bounds x="680" y="400" width="160" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_gvalid" bpmnElement="gvalid"><dc:Bounds x="880" y="400" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_rework" bpmnElement="rework"><dc:Bounds x="1080" y="400" width="160" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_gprod" bpmnElement="gprod"><dc:Bounds x="80" y="560" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_approval" bpmnElement="approval"><dc:Bounds x="280" y="560" width="160" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_publish" bpmnElement="publish"><dc:Bounds x="480" y="560" width="160" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_close" bpmnElement="close"><dc:Bounds x="680" y="560" width="160" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="shape_end" bpmnElement="end"><dc:Bounds x="880" y="560" width="36" height="36"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="edge_0" bpmnElement="flow_0"><di:waypoint x="140" y="120"/><di:waypoint x="340" y="120"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_1" bpmnElement="flow_1"><di:waypoint x="340" y="120"/><di:waypoint x="540" y="120"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_2" bpmnElement="flow_2"><di:waypoint x="540" y="120"/><di:waypoint x="740" y="120"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_3" bpmnElement="flow_3"><di:waypoint x="740" y="120"/><di:waypoint x="940" y="120"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_4" bpmnElement="flow_4"><di:waypoint x="740" y="120"/><di:waypoint x="540" y="120"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_5" bpmnElement="flow_5"><di:waypoint x="940" y="120"/><di:waypoint x="1140" y="120"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_6" bpmnElement="flow_6"><di:waypoint x="1140" y="120"/><di:waypoint x="140" y="280"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_7" bpmnElement="flow_7"><di:waypoint x="1140" y="120"/><di:waypoint x="940" y="120"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_8" bpmnElement="flow_8"><di:waypoint x="140" y="280"/><di:waypoint x="340" y="280"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_9" bpmnElement="flow_9"><di:waypoint x="340" y="280"/><di:waypoint x="740" y="280"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_10" bpmnElement="flow_10"><di:waypoint x="340" y="280"/><di:waypoint x="540" y="280"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_11" bpmnElement="flow_11"><di:waypoint x="540" y="280"/><di:waypoint x="340" y="280"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_12" bpmnElement="flow_12"><di:waypoint x="740" y="280"/><di:waypoint x="940" y="280"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_13" bpmnElement="flow_13"><di:waypoint x="940" y="280"/><di:waypoint x="1140" y="280"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_14" bpmnElement="flow_14"><di:waypoint x="1140" y="280"/><di:waypoint x="140" y="440"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_15" bpmnElement="flow_15"><di:waypoint x="1140" y="280"/><di:waypoint x="740" y="440"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_16" bpmnElement="flow_16"><di:waypoint x="140" y="440"/><di:waypoint x="340" y="440"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_17" bpmnElement="flow_17"><di:waypoint x="340" y="440"/><di:waypoint x="140" y="280"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_18" bpmnElement="flow_18"><di:waypoint x="340" y="440"/><di:waypoint x="540" y="440"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_19" bpmnElement="flow_19"><di:waypoint x="540" y="440"/><di:waypoint x="540" y="280"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_20" bpmnElement="flow_20"><di:waypoint x="740" y="440"/><di:waypoint x="940" y="440"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_21" bpmnElement="flow_21"><di:waypoint x="940" y="440"/><di:waypoint x="140" y="600"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_22" bpmnElement="flow_22"><di:waypoint x="940" y="440"/><di:waypoint x="1140" y="440"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_23" bpmnElement="flow_23"><di:waypoint x="1140" y="440"/><di:waypoint x="340" y="280"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_24" bpmnElement="flow_24"><di:waypoint x="140" y="600"/><di:waypoint x="340" y="600"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_25" bpmnElement="flow_25"><di:waypoint x="140" y="600"/><di:waypoint x="540" y="600"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_26" bpmnElement="flow_26"><di:waypoint x="340" y="600"/><di:waypoint x="540" y="600"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_27" bpmnElement="flow_27"><di:waypoint x="540" y="600"/><di:waypoint x="740" y="600"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="edge_28" bpmnElement="flow_28"><di:waypoint x="740" y="600"/><di:waypoint x="940" y="600"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>

@@ -1,0 +1,23 @@
+budget_id: example-budget-v1
+project_id: example-project
+process_approved: false
+baseline_approved: false
+currency: BRL
+approved_by: null
+approved_at: null
+budget_cap: null
+contingency: null
+billing_modes: [] # api, subscription, credits, quota
+rate_sources: [] # provider, model, tariff, checked_at
+tasks: [] # task_id, agent, model, calls, tokens_in, tokens_out, retries, low_base_high
+actuals: [] # measured_at, source, usage, incremental_cost
+committed_cost: null
+estimate_to_complete: null
+alerts:
+  warning_fraction: 0.70
+  critical_fraction: 0.85
+  hard_cap_fraction: 1.0
+change_requests: []
+gate:
+  no_incremental_spend_without_approval: true
+  no_rebaseline_without_approval: true

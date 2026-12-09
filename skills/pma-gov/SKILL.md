@@ -32,3 +32,9 @@ Não fazer merge em branch protegida, deploy, alteração de produção, credenc
 - `/pma-gov auditoria` — comparar execução, evidências e gates.
 
 O reconhecimento desses comandos depende da configuração de cada plataforma. Este arquivo, sozinho, não instala um slash command nativo.
+
+## Processo antes do projeto — regra obrigatória
+
+Antes de propor horários, mapear o fluxo de tarefas, eventos, dependências, SLAs, gargalos, capacidade e critérios de entrada/saída. Priorizar **eventos nativos comprovados** para acionar o próximo trabalho elegível; usar polling como mecanismo de reconciliação quando eventos não estiverem disponíveis. Classificar esperas em dependência, capacidade, autorização, janela obrigatória ou latência artificial. Não prometer acionamento imediato sem integração instalada e testada.
+
+Consultar `../../docs/PROCESSO_ANTES_DO_PROJETO.md` e `../../docs/LICOES_FLUXO.md`. ENTREGUE não é VALIDADO; nenhuma aceleração dispensa gates ou cria novas permissões.

@@ -1,0 +1,20 @@
+project_id: example-project
+protocol_version: proposal-v1.3
+repository: null
+visibility: private
+owners: []
+agents: []
+queue:
+  source_of_truth: null
+  max_wip: null
+  cadence: null
+slas: []
+gates:
+  require_human_approval_for:
+    - production_deploy
+    - merge_to_protected_branch
+    - secrets_or_access_changes
+    - new_spending
+learning:
+  sanitized_publication_only: true
+  review_required: true

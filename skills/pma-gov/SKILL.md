@@ -32,3 +32,7 @@ Não fazer merge em branch protegida, deploy, alteração de produção, credenc
 - `/pma-gov auditoria` — comparar execução, evidências e gates.
 
 O reconhecimento desses comandos depende da configuração de cada plataforma. Este arquivo, sozinho, não instala um slash command nativo.
+
+## Gate orçamentário obrigatório
+
+Antes de iniciar execução operacional ou criar novas tarefas com custo incremental, carregar `../budget-intelligence/SKILL.md` e o manifesto orçamentário aprovado. Sem baseline e teto autorizados, retornar `AGUARDANDO_APROVACAO_ORCAMENTARIA`. Mudanças de escopo, modelo, prioridade ou SLA exigem análise de impacto e reforecast; não aumentar limite ou realizar rebaseline sem aprovação.
